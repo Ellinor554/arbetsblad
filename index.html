@@ -66,6 +66,9 @@
             body.printing-booklet .draft-page {
                 display: none !important;
             }
+            body.printing-single .a4-page:not(.draft-page) {
+                display: none !important;
+            }
         }
 
         .a4-page {
@@ -398,6 +401,8 @@
         window.addEventListener('beforeprint', function () {
             if (bookletPrintMode) {
                 document.body.classList.add('printing-booklet');
+            } else {
+                document.body.classList.add('printing-single');
             }
             const isSingleFacit = !bookletPrintMode && (document.getElementById('facit-single')?.checked ?? false);
             const isBookletFacit = bookletPrintMode && (document.getElementById('facit-booklet')?.checked ?? false);
@@ -414,6 +419,7 @@
 
         window.addEventListener('afterprint', function () {
             document.body.classList.remove('printing-booklet');
+            document.body.classList.remove('printing-single');
             bookletPrintMode = false;
             document.getElementById('facit-page-container').classList.remove('facit-active');
         });
